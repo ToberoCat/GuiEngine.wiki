@@ -66,7 +66,61 @@ My gui file now looks like this (Ignore the light bulb):
 Running the commands from above again and the gui looks like this:
 ![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/15bb37e8-9e7c-4faf-8ece-faa45d4871c2)
 
+## Adding item descriptions
+
+Now, usually items in guis have special descriptions below when hovering above them. This can also be done using guiengine.
+Inbetween the component tag you can write `<lore>Text</lore>` with your text to add into the item description.
+
+Now having added some lores, my gui now looks like this:
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/b35d8d08-a1bb-490b-9d32-6e666c3353fa)
+
+And in game:
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/5bed57ed-754d-42d3-9cbd-8dffd96ae0a8)
+
+
 ## Adding click events
 
+Now that you've created static items, we now want something to happen when you click them.
+This can be done using the same approach as we used for lores.
+Add a on-click tag. This time, the tag also has some attributes. The attribute is type. Types define what should happen when clicked. We'll use the type action and edit. Actions are a way interact with things outside of the gui. Edit is a type of interactin within the gui, specifically edit something.
 
+My first item having the action on-clicks:
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/aad33f1e-b2b9-45e9-8d24-6f3c8698d22e)
 
+You can have multiple on clicks happening.
+In this case. The actions will do following:
+- The first will send a message to the player
+- The second one executes any command, in this case /summon zombie
+- The last one closes the gui
+
+Now to the edit item:
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/25c141f4-2649-4864-b8d4-30104b962966)
+
+There's lot of stuff to cover here. First, I've given the componet a id, so the gui can find it again. The id can be any name, as long as it does only container alphabet, numbers, dashes and underscores.
+
+Now the on-click. The type edit requires three attirbutes, target, attribute and set-value. The target should reference a component by id. The attribute should be which attribute you want to edit of this target component and the set-value tells the edit function which value the attribute will have.
+
+Opening the gui in minecraft and clicking both items should be working as intented
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/832dbeba-123d-4467-9d51-b2d891d840d7)
+
+The final code:
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/09304fe3-7aa1-4fb7-b9ae-404ab2a9fa4a)
+```yaml
+<gui width="9" height="4" title="§bMy first gui">
+    <component type="item" x="5" y="2" material="REDSTONE_BLOCK" name="§cSuspicious red button">
+        <lore>§7A button</lore>
+        <lore>§7You shouldn't click me</lore>
+        <on-click type="action">[message] §cYou shouldn't have clicked me...</on-click>
+        <on-click type="action">[player] summon zombie</on-click>
+        <on-click type="action">[close]</on-click>
+    </component>
+    <component type="item" id="green-button" x="3" y="2" material="GREEN_TERRACOTTA" name="§aGreen button">
+        <lore>§7Click me</lore>
+        <lore>§7I promise §ait's worth§7 it</lore>
+        <on-click type="edit" target="green-button" attribute="name" set-value="§eYou clicked me :)"/>
+        <on-click type="edit" target="green-button" attribute="material" set-value="YELLOW_TERRACOTTA"/>
+    </component>
+</gui>
+```
+
+That's all for this beginner guide. If you want to know what else gui engine provides, you can visit the docs, where all pre made components, functions, etc are listed
