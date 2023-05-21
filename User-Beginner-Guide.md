@@ -40,3 +40,33 @@ Now you can choose a different interpreter (The thing that translates this file 
 
 Now the gui file should look like this (Color can be different depending on your text editor):
 ![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/5e413fc1-c90b-49b9-bf96-5b36c12560e2)
+Note that I've used a color code in the title to make it more colorful (`§b` is the color code). Minecraft color codes can be used with § instead of &.
+
+## Adding components to the gui
+
+Now to make the gui functional, you have to add components. Components are just a way to decribe certain things in a gui.
+For simplicity, we'll add a simple item, which when clicked prints a text to the player.
+
+To add a component, create a component tag, with the attribute type set to item. Now depending on the component type choosen, you now have to add addional attributes. The item needs at least a material property, saying which item you wanted. Additionally, you can provide a name, x and y.
+Note: The material property needs values you can find when pressing f3 + H in minecraft, showing advanced tooltips. The item name showen when overing over the item, without minecraft: in upper case is the material
+
+Here is how my gui looks now:
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/cf3a98ca-582a-4c53-af6b-6e1336f10fcc)
+
+Testing your gui is as important as creating it. To do so, type `/guiengine reload` to reload the guis.
+Once it reloaded, type `/guiengine open default my-gui`. This should now open a gui looking like this:
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/8652a851-e3db-4d97-a852-3598f6b491af)
+
+
+Now, lets add a second item. Just copy the previous component and paste it below. You can now change values to your likings, save and test inbetween until you're happy with the layout of your items.
+
+My gui file now looks like this (Ignore the light bulb):
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/1068c694-3e39-4301-acca-45bf40c90ff5)
+
+Running the commands from above again and the gui looks like this:
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/15bb37e8-9e7c-4faf-8ece-faa45d4871c2)
+
+## Adding click events
+
+
+
