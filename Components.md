@@ -1,6 +1,7 @@
 # Embedded
 Example with every possible attribute:
-```    <component type="embedded" 
+```    
+<component type="embedded" 
                id="embedded" 
                x="0" 
                y="0" 
