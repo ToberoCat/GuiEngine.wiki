@@ -1,17 +1,17 @@
 # Embedded
-Example with every possible attribute:
+Example with every attribute:
 ```    
 <component type="embedded" 
-               id="embedded" 
-               x="0" 
-               y="0" 
-               width="9"
-               height="1" 
-               priority="NORMAL" 
-               target-gui="separator"
-               copy-air="true" 
-               interactions="true"
-               hidden="false"/>
+           id="embedded" 
+           x="0" 
+           y="0" 
+           width="9"
+           height="1" 
+           priority="NORMAL" 
+           target-gui="separator"
+           copy-air="true" 
+           interactions="true"
+           hidden="false"/>
 ```
 id: The id of the component. Defaults to random id
 x: The x position of the component. Defaults to 0
