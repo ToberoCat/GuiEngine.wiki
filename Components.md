@@ -10,7 +10,8 @@ Example with every possible attribute:
                target-gui="separator"
                copy-air="true" 
                interactions="true"
-               hidden="false"/>```
+               hidden="false"/>
+```
 id: The id of the component. Defaults to random id
 x: The x position of the component. Defaults to 0
 y: The y position of the component Defaults to 0
