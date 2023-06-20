@@ -1,3 +1,38 @@
+# Item
+Example with every attribute:
+```    
+    <component type="item"
+               id="item-comp"
+               x="0"
+               y="0"
+               material="REDSTONE_BLOCK"
+               name="§aMy Item"
+               hidden="false"
+               priority="NORMAL">
+        <lore>First line</lore>
+        <lore>Second</lore>
+        <lore/>
+        <lore>§aAnother one</lore>
+        <on-click type="action">[message] A message for you</on-click>
+        <on-click type="add">
+            <!-- Add properties -->
+        </on-click>
+    </component>
+```
+
+- **Component Type:** Item - The component's type
+- **Component ID:** item-comp - Id for the component
+- **X** - Postion of the component on the X axis, starting from 0, ending at width - 1
+- **Y** - Position of the component on the Y axis, starting from 0, ending at height -1
+- **Material:** Set the items material
+- **Name:** Set the items name
+- **Hidden:** Set if the item should get hidden from rendering and events. Usefull for click actions
+- **Priority:** Set the render and event priority
+
+**Lore:** Set the item's description. Add as many items as you want. Each item corresponds to one line
+
+**On-Click Actions:** Runs actions or functions on click. Set type to action for running actions. Most commonly used actions are: [message] <text>, [command] <console command>, [player] <player command>, [close]
+
 # Embedded
 Example with every attribute:
 ```    
