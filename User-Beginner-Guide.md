@@ -123,4 +123,11 @@ The final code:
 </gui>
 ```
 
-That's all for this beginner guide. If you want to know what else gui engine provides, you can visit the docs, where all pre made components, functions, etc are listed
+## Conclusion
+
+You've successfully created your first GUI using GuiEngine! You've learned how to add components, item descriptions, and
+click events to make your GUI interactive. Explore further possibilities with GuiEngine by referring to the
+documentation, which covers pre-made components, functions, and more.
+
+Enjoy creating custom GUIs for your Minecraft server! If you encounter any issues or need further assistance, don't
+hesitate to seek help from the community or the plugin's support channels. Happy crafting!
