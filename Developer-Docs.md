@@ -389,7 +389,7 @@ It's not over yet? Correct. You now have to register the component, else you can
 Now that you know where to register your components, it's time to do so. I usually prefer making a new private method for registering. I then call this method in the place where I want to register the components.
 
 Now, the last modification needed in the RandomPositionComponent class - The Type.
-````java
+```java
 public class RandomPositionComponent extends SimpleItemComponent {
     public static final @NotNull String TYPE = "random-item";
     // ... Other stuff
