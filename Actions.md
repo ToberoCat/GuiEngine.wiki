@@ -10,14 +10,17 @@
 
 ## OpenGuiAction
 
+>Open a gui for the user
 Usage: [open] <api> <guiId>
 
 ## ActionbarAction
 
+>Show an actionbar text
 Usage: [actionbar] <text>
 
 ## AddExpAction
 
+>Adds exp to the user
 Usage: [add_exp] <amount>
 
 ## BroadcastAction
