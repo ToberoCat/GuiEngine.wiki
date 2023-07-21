@@ -34,4 +34,21 @@ Use this component by setting the type property to `toggle`
 Example usage:
 ![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/a31e33c5-5f60-4ae5-82b7-8c6d1206727e)
 
-## 
+## Embedded
+
+Use this component to show a different gui in the current one. This componet was designed to make it easier to create tileable segments for server owners. A example would be a navigation bar, used to navigate multiple guis. Instead of copying all components in every gui, you can instead create a seperate gui to hold them and then embbed them into the guis you want.
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/c5598a45-dda1-475e-bd9f-5f902b3181d5)
+
+This (bad) graphic tries to explain what's going one behind the scenes. The separator.gui's components get pasted into the place of the embedded gui component. This makes the component so useful. You can view the 7 line gui instead of the one with 27 lines. 
+
+> Note: That's just a simplied version for explaination purposes of what actually happens behind the scenes. The result looks the same, so there's no need to understand what actually happens.
+
+**Properties:**
+* Common properties
+* copy-air - Define if you empty slots should be copied. Defaults to false. Possible values are: true, false
+* interactions - Define if you want any events to reach the underlying gui. Possible values are true, false. Defaults to true
+* width - Set the width of the embedded gui. It doesn't has to match the target gui's dimensions. This is required
+* height - Set the height of the embbeded gui. It doesn't has to match the target gui's dimensions. This is required
+* target-gui - Set the target gui. Only allows gui's within the same api scope. This is required. This must be the id of a gui (Just likethe part after the api when using the open command)
+
+
