@@ -286,6 +286,160 @@ Now, to finalize this builder, you need to write the deserialize method. Just ov
 
 In the deserialize method, you have access to the ParserContext. This class has some handy method that allow you to read properties from the component and parse them into different things. It also takes care of functions, which allow to make guis even more flexible.
 
->Small side node: For reading the gui file, this plugin uses Jackson. You won't have something to do with it, as everything has been encapsulated in the ParserContext. But if you ever need to, you can just call the node() method on the object you receive when parsing. This will make more sense once you're
+>Small side node: For reading the gui file, this plugin uses Jackson. You won't have something to do with it, as everything has been encapsulated in the ParserContext. But if you ever need to, you can just call the node() to receive the JsonNode.
+
+Using the builder setter, you can parse the integer from the parser context.
+Where you call the super method shouldn't matter.
+
+```java
+import com.fasterxml.jackson.databind.SerializerProvider;
+import io.github.toberocat.guiengine.components.provided.item.SimpleItemComponent;
+import io.github.toberocat.guiengine.function.GuiFunction;
+import io.github.toberocat.guiengine.render.RenderPriority;
+import io.github.toberocat.guiengine.utils.GeneratorContext;
+import org.bukkit.Bukkit;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Random;
+
+/**
+ * Created: 21.07.2023
+ *
+ * @author Tobias Madlberger (Tobias)
+ */
+public class RandomPositionComponent extends SimpleItemComponent {
+
+    private final int taskID;
+    private final long ticksBetweenNewPosition;
+
+    /**
+     * Constructor for SimpleItemComponent.
+     *
+     * @param offsetX                 The X offset of the GUI component.
+     * @param offsetY                 The Y offset of the GUI component.
+     * @param priority                The rendering priority of the GUI component.
+     * @param id                      The ID of the GUI component.
+     * @param clickFunctions          The list of click functions for the GUI component.
+     * @param dragFunctions           The list of drag functions for the GUI component.
+     * @param closeFunctions          The list of close functions for the GUI component.
+     * @param stack                   The ItemStack to be displayed in the GUI component.
+     * @param hidden                  true if the GUI component is hidden, false otherwise.
+     * @param ticksBetweenNewPosition Ticks that have to pass that the component randomizes its position again
+     */
+    public RandomPositionComponent(int offsetX,
+                                   int offsetY,
+                                   @NotNull RenderPriority priority,
+                                   @NotNull String id,
+                                   @NotNull List<GuiFunction> clickFunctions,
+                                   @NotNull List<GuiFunction> dragFunctions,
+                                   @NotNull List<GuiFunction> closeFunctions,
+                                   @NotNull ItemStack stack,
+                                   boolean hidden,
+                                   long ticksBetweenNewPosition) {
+        super(offsetX, offsetY, priority, id, clickFunctions, dragFunctions, closeFunctions, stack, hidden);
+        this.ticksBetweenNewPosition = ticksBetweenNewPosition;
+        Random random = new Random();
+        taskID = Bukkit.getScheduler().runTaskTimer(MyPlugin.getPlugin(MyPlugin.class), () -> {
+            if (context == null)
+                return;
+
+            this.offsetX = random.nextInt(9);
+            this.offsetY = random.nextInt(context.height());
+            context.render();
+        }, ticksBetweenNewPosition, ticksBetweenNewPosition).getTaskId();
+    }
+
+    @Override
+    public void closedComponent(@NotNull InventoryCloseEvent event) {
+        super.closedComponent(event);
+        Bukkit.getScheduler().cancelTask(taskID);
+    }
+
+    @Override
+    public void serialize(@NotNull GeneratorContext gen, @NotNull SerializerProvider serializers) throws IOException {
+        super.serialize(gen, serializers);
+        gen.writeNumberField("ticks-between", ticksBetweenNewPosition);
+    }
+}
+/**
+ * Created: 21.07.2023
+ *
+ * @author Tobias Madlberger (Tobias)
+ */
+public class RandomPositionComponent extends SimpleItemComponent {
+
+    private final int taskID;
+    private final long ticksBetweenNewPosition;
+
+    /**
+     * Constructor for SimpleItemComponent.
+     *
+     * @param offsetX                 The X offset of the GUI component.
+     * @param offsetY                 The Y offset of the GUI component.
+     * @param priority                The rendering priority of the GUI component.
+     * @param id                      The ID of the GUI component.
+     * @param clickFunctions          The list of click functions for the GUI component.
+     * @param dragFunctions           The list of drag functions for the GUI component.
+     * @param closeFunctions          The list of close functions for the GUI component.
+     * @param stack                   The ItemStack to be displayed in the GUI component.
+     * @param hidden                  true if the GUI component is hidden, false otherwise.
+     * @param ticksBetweenNewPosition Ticks that have to pass that the component randomizes its position again
+     */
+    public RandomPositionComponent(int offsetX,
+                                   int offsetY,
+                                   @NotNull RenderPriority priority,
+                                   @NotNull String id,
+                                   @NotNull List<GuiFunction> clickFunctions,
+                                   @NotNull List<GuiFunction> dragFunctions,
+                                   @NotNull List<GuiFunction> closeFunctions,
+                                   @NotNull ItemStack stack,
+                                   boolean hidden,
+                                   long ticksBetweenNewPosition) {
+        super(offsetX, offsetY, priority, id, clickFunctions, dragFunctions, closeFunctions, stack, hidden);
+        this.ticksBetweenNewPosition = ticksBetweenNewPosition;
+        Random random = new Random();
+        taskID = Bukkit.getScheduler().runTaskTimer(MyPlugin.getPlugin(MyPlugin.class), () -> {
+            if (context == null)
+                return;
+
+            this.offsetX = random.nextInt(9);
+            this.offsetY = random.nextInt(context.height());
+            context.render();
+        }, ticksBetweenNewPosition, ticksBetweenNewPosition).getTaskId();
+    }
+
+    @Override
+    public void closedComponent(@NotNull InventoryCloseEvent event) {
+        super.closedComponent(event);
+        Bukkit.getScheduler().cancelTask(taskID);
+    }
+
+    @Override
+    public void serialize(@NotNull GeneratorContext gen, @NotNull SerializerProvider serializers) throws IOException {
+        super.serialize(gen, serializers);
+        gen.writeNumberField("ticks-between", ticksBetweenNewPosition);
+    }
+}
+
+```
+
+So, I now changed added some new things. First, I crated the loop. In there, I check if the context this component is bound to isn't set to null. This is because the context is only available after the constructor has been called. Then I set the offsetX and offsetY to a random position. These are the x and y positions of the component. The x is hard coded to always be between 0 - 8 and the y is always between the 0 and the gui's height.
+
+Then I override the close method, but keep the super call in it, as looking at the sources showed me that the component I extend from uses it. In the close method I cancel the task, so the server doesn't spend time running it after the gui has been closed.
+
+Now the counterpart to the deserialize method - The serialize method. It is used to convert the component into the xml format again. This is important for functions, like edit, because they take a component's convert it back to xml, apply the edit, convert them back and replace the old one.
+The method also keeps the super, as it takes care of all the other constructor values. Then I use the Generator Context, which hides the jackson JsonGenerator, to write the data.
+
+That's all it takes to create component - Only thousands of words are needed to explain it.
+
+#### Register the component
+
+It's not over yet? Correct. You now have to register the component, else you can't use it. The registration should always be done before you create your api - If you register a component other apis might use aswell, it would be a good idea to register the components not in the onEnable of your plugin, but as soon as it gets loaded (Eg, using the PluginLoader interface provided by paper).
+
+
 
 
