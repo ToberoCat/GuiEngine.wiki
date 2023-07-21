@@ -284,6 +284,8 @@ As you can see, the return type of the builder setter varies for the different i
 
 Now, to finalize this builder, you need to write the deserialize method. Just override it from the parenta dn leave the super call in (Unless you want to remove stuff).
 
-In the deserialize method, you have access to the ParserContext. This class has some handy method that allow you to read properties from the component and p
+In the deserialize method, you have access to the ParserContext. This class has some handy method that allow you to read properties from the component and parse them into different things. It also takes care of functions, which allow to make guis even more flexible.
+
+`Small side node: For reading the gui file, this plugin uses Jackson. You won't have something to do with it, as everything has been encapsulated in the ParserContext. But if you ever need to, you can just call the node() method on the object you receive when parsing. This will make more sense once you're`
 
 
