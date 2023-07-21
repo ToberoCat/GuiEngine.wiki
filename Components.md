@@ -1,3 +1,5 @@
+![Components](https://github.com/ToberoCat/GuiEngine/assets/67831042/94795b18-9752-4bb1-b7de-5e665a10b1c0)
+
 # Common parts of components
 
 All components share some properties.
