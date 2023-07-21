@@ -36,8 +36,8 @@ Example usage:
 
 ## Embedded
 
-Use this component to show a different gui in the current one. This componet was designed to make it easier to create tileable segments for server owners. A example would be a navigation bar, used to navigate multiple guis. Instead of copying all components in every gui, you can instead create a seperate gui to hold them and then embbed them into the guis you want.
-![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/c5598a45-dda1-475e-bd9f-5f902b3181d5)
+Use this component to show a different gui in the current one. Set the type to embedded to use it. This componet was designed to make it easier to create tileable segments for server owners. A example would be a navigation bar, used to navigate multiple guis. Instead of copying all components in every gui, you can instead create a seperate gui to hold them and then embbed them into the guis you want.
+![g](https://github.com/ToberoCat/GuiEngine/assets/67831042/e320c867-bcb6-46e1-9887-39fca2f6cb7f)
 
 This (bad) graphic tries to explain what's going one behind the scenes. The separator.gui's components get pasted into the place of the embedded gui component. This makes the component so useful. You can view the 7 line gui instead of the one with 27 lines. 
 
@@ -50,5 +50,19 @@ This (bad) graphic tries to explain what's going one behind the scenes. The sepa
 * width - Set the width of the embedded gui. It doesn't has to match the target gui's dimensions. This is required
 * height - Set the height of the embbeded gui. It doesn't has to match the target gui's dimensions. This is required
 * target-gui - Set the target gui. Only allows gui's within the same api scope. This is required. This must be the id of a gui (Just likethe part after the api when using the open command)
+
+## PagedComponent
+
+This component extends the embedded gui to make use of this virtualisation technique used. Set the type to paged to use it
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/a31e33c5-5f60-4ae5-82b7-8c6d1206727e)
+This is a example of the component being used.
+
+**Properties:**
+* Common Properties
+* EmbeddedComponet Properties
+* target-gui - This is no longer required or a option
+* showing-page - This is optional, defualts to 0.
+* pattern - This is required. The pattern defines how components get placed. When all pattern slots are used, a new page gets added, restarting the pattern. Example pattern would be: 0,1,2,3,4,5,6,7,8. The pattern is composed of slots, starting at 0 for the origin of the component
+
 
 
