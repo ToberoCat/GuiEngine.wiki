@@ -47,16 +47,18 @@ Usage: [console] <command>
 ## MessageAction
 
 >Send the user a message
+
 Usage: [message] <message>
 
 ## PlayerCommandAction
 
->Run a command as player. Commands have to be provided without the /
+> Run a command as player. Commands have to be provided without the /
+
 Usage: [player] <command>
 
 ## SoundAction
 
->Play a sound to a player. Sounds available [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html). Volume and pitch optional
+> Play a sound to a player. Sounds available [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html). Volume and pitch optional
 
 Usage: [sound] <sound> <volume> <pitch>
 
