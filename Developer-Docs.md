@@ -1,3 +1,5 @@
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/e4f88add-7986-4eb3-9fe9-577035ed8f80)
+
 ## Use it in your projects
 First, you have to get the GuiEngine builds into your project. When using maven, you can use the following:
 ```xml
