@@ -13,6 +13,7 @@ Now, before we'll dive into creating our first gui, you should make yourself fam
 The most important one will be `/guiengine reload`. This will reload all guis, no matter which plugin is requiring them.
 The second command you'll need is `/guiengine open <plugin> <gui>`. This command allows you to open any gui, no matter which plugin or nesting (We'll come later to that). When using this command, I highly recommend using the tablist (The black box above the chatbar when typing). It suggests all possible options. 
 When no plugins are installed using GuiEngine, the command list should show as first argument default. So a example usage for this command would be `/guiengine open default my-gui`
+`/guiengine give <item> <plugin> <gui> <player>` This command gives a player a item they can click, opening a gui. The item can be created in the config.yml.
 
 ## Picking the right gui folder
 
@@ -48,7 +49,10 @@ Now to make the gui functional, you have to add components. Components are just 
 For simplicity, we'll add a simple item, which when clicked prints a text to the player.
 
 To add a component, create a component tag, with the attribute type set to item. Now depending on the component type choosen, you now have to add addional attributes. The item needs at least a material property, saying which item you wanted. Additionally, you can provide a name, x and y.
-Note: The material property needs values you can find when pressing f3 + H in minecraft, showing advanced tooltips. The item name showen when overing over the item, without minecraft: in upper case is the material
+Note: If you need help with the materials, you can press F3 + H to show advanced item stats. When you now hover over a item, you can see the item id.
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/6e80b3b7-51e3-40be-9dfb-13fdc9be0f84)
+
+You can now use this item id, by stripping the `minecraft:` and make the rest upper case. You can then use this in as the material. This approach works fine for most items, but some don't work like this. If you have such a case, navigate to this website, [https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
 
 Here is how my gui looks now:
 ![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/cf3a98ca-582a-4c53-af6b-6e1336f10fcc)
@@ -103,7 +107,7 @@ Now the on-click. The type edit requires three attirbutes, target, attribute and
 Opening the gui in minecraft and clicking both items should be working as intented
 ![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/832dbeba-123d-4467-9d51-b2d891d840d7)
 
-The final code:
+The final code for the gui we just created:
 ![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/09304fe3-7aa1-4fb7-b9ae-404ab2a9fa4a)
 ```yaml
 <gui width="9" height="4" title="§bMy first gui">
@@ -122,6 +126,25 @@ The final code:
     </component>
 </gui>
 ```
+
+## Creating a clickable item
+
+Now the last topic I want to cover in this guide is the creation of a clickable item. This feature allows you to design a item users can click, allowing them to open your gui without having to type the command.
+
+First, you have to find the config file, where you can design your item. It is located in `plugins/GuiEngine/config.yml`. Now open it. Once you opened it, you should search for a section called items.
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/11d58942-bb54-4527-8930-bb3f3a88af91)
+
+Once you found it, you can see the example item that has already been created. When you want to create a new item, just copy the example item and rename the root element. Then you can start customizing it to your liking. Change the name of it, the material, the lore, etc. You can use the same trick to get the material as above.
+
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/a853a0b3-a3e7-413d-bfe5-76dc77bec775)
+
+I now desgined a new item. It's a golden apple. Now let's bring it into the game.
+
+You can now use the following command to receive your clickable item, that opens `my-gui` (That's the gui we just created).
+`/guiengine give my_gui_item default my-gui`. When you run this command as a player, you will receive the item bound to the gui 'my-gui' provided by the default api. When you create your own items and guis, the commands tab complete will help you, so you don't have to remember everything.
+
+You can also run this command in the console or from a command block. For this, you can add a player name at the end, like this:
+`/guiengine give my_gui_item default my-gui Notch0815`
 
 ## Conclusion
 
