@@ -104,7 +104,7 @@ In this primitive example, you can see that passing placeholders is almost as ea
 There is another way to open a gui for a player that doesn't involve any files, only pure code. This method can be set equal to using a regualr gui framework. I personally don't recommend it, as you should always try to use this tool to make everything configurable, but something there isn't a way around.
 
 You will still need a gui context, aswell as a interpreter, but you can skip the file.
-```
+```java
 GuiInterpreter interpreter = guiEngineApi
         .getInterpreterManager()
         .getInterpreter("default"); // Or just use new DefaultInterpreter();
