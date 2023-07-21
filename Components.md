@@ -1,69 +1,13 @@
-# Item
-Example with every attribute:
-```    
-    <component type="item"
-               id="item-comp"
-               x="0"
-               y="0"
-               material="REDSTONE_BLOCK"
-               name="§aMy Item"
-               hidden="false"
-               priority="NORMAL">
-        <lore>First line</lore>
-        <lore>Second</lore>
-        <lore/>
-        <lore>§aAnother one</lore>
-        <on-click type="action">[message] A message for you</on-click>
-        <on-click type="add">
-            <!-- Add properties -->
-        </on-click>
-    </component>
-```
+# Common parts of components
 
-- **Component Type:** Item - The component's type
-- **Component ID:** item-comp - Id for the component
-- **X** - Postion of the component on the X axis, starting from 0, ending at width - 1
-- **Y** - Position of the component on the Y axis, starting from 0, ending at height -1
-- **Material:** Set the items material
-- **Name:** Set the items name
-- **Hidden:** Set if the item should get hidden from rendering and events. Usefull for click actions
-- **Priority:** Set the render and event priority
+All components share some properties.
+**Common Properties:**
+* priority - This is the render priority of the component. It defines when the compoent will be drawn and when it recieves events. Default to NORMAL. Possible values are: HIGHEST, HIGH, NORMAL, LOW, LOWEST
+* id - Set the id of the component. This makes it easier to find components for developers and yourself when debugged why a gui doesn't work. It also provides the ability to use component specific actions (See PagedComponent). It defaults to a random 36 letter uuid.
+* x - Define the x position of the component. It starts with 0 and goes to the width of your gui - 1. Defaults to 0
+* y - Define the y position of the component. It starts with 0 and goes to the height of your gui - 1. Defaults to 0
+* hidden - Tell the component to render itself or not. Defaults to false. Possible values are: false, true
+* on-click - This is a multi value property. You have to define it in the body of the component. It takes a type, representing the function you want to execute and a value, enclosed by the on-click tag. Defaults to no functions. These functions get called when the component gets clicked
+* on-drag - This is a multi value property. You have to define it in the body of the component. It takes a type, representing the function you want to execute and a value, enclosed by the on-drag tag. Defaults to no functions. These functions get called when one fo the slots of the component is included in a drag event.
+* on-close - This is a multi value property. You have to define it in the body of the component. It takes a type, representing the function you want to execute and a value, enclosed by the on-close tag. Defaults to no functions. These functions call when the components gets closed. This usually is the case when the gui gets closed or incase of an embedded gui, when the gui gets replaced by another gui.
 
-**Lore:** Set the item's description. Add as many items as you want. Each item corresponds to one line
-
-**On-Click Actions:** Runs actions or functions on click. Set type to action for running actions. Most commonly used actions are: [message] <text>, [command] <console command>, [player] <player command>, [close]
-
-# Embedded
-Example with every attribute:
-```    
-<component type="embedded" 
-           id="embedded" 
-           x="0" 
-           y="0" 
-           width="9"
-           height="1" 
-           priority="NORMAL" 
-           target-gui="separator"
-           copy-air="true" 
-           interactions="true"
-           hidden="false"/>
-```
-id: The id of the component. Defaults to random id
-
-x: The x position of the component. Defaults to 0
-
-y: The y position of the component Defaults to 0
-
-width: The width the embedded gui will receive for rendering. If smaller than target, then the items will get cut off. Required
-
-height: The height the embedded gui will receive for rendering. If smaller than target, then the items will get cut off. Required
-
-priority: The priority the component will have for events and rendering. Defaults to NORMAL
-
-target-gui: The gui you want to render within the gui. Required
-
-copy-air: Determines if the air slots from the other gui will get copied or not. Defaults to true
-
-interactins: Allow / Disallow interactions with the slots in the gui. Defaults to true
-
-hidden: Hide / Show the component. Defaults to false
