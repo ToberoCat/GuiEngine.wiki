@@ -46,6 +46,8 @@ dependencies {
 ```
 You can view the javadocs [here](https://ToberoCat.github.io/GuiEngine/javadoc/)
 
+You can now edit your plugin.yml to add GuiEngine as a dependency.
+
 ### Create a GuiEngineAPI instance
 
 GuiEngine requires you to use a own GuiEngineAPI when you want to display guis.
