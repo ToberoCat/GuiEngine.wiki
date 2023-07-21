@@ -30,7 +30,8 @@ Use this component by setting the type property to `toggle`
 **Properties:**
 * Common properties
 * selected - This is a required number. Set this to the index of the component specified (Count the components until you reach your desired component)
-* Component Body - This is required. You simple start typing your components you want to toggle between in the component body. Example usage:
+* Component Body - This is required. You simple start typing your components you want to toggle between in the component body, but all items in there have a extra property, called value. This can be used by developers to parse the selection model into an enum.
+Example usage:
 ![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/a31e33c5-5f60-4ae5-82b7-8c6d1206727e)
 
 ## 
