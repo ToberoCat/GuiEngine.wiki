@@ -29,6 +29,7 @@ First, you have to get the GuiEngine builds into your project. When using maven,
     <groupId>com.github.ToberoCat</groupId>
     <artifactId>GuiEngine</artifactId>
     <version>Tag</version>
+    <scope>provided</scope>
   </dependency>
 </dependencies>
 ```
