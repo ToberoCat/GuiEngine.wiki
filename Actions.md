@@ -11,31 +11,37 @@
 ## OpenGuiAction
 
 >Open a gui for the user
+
 Usage: [open] <api> <guiId>
 
 ## ActionbarAction
 
 >Show an actionbar text
+
 Usage: [actionbar] <text>
 
 ## AddExpAction
 
 >Adds exp to the user
+
 Usage: [add_exp] <amount>
 
 ## BroadcastAction
 
 >Sends a message to everyone online on the server
+
 Usage: [broadcast] <message>
 
 ## CloseAction
 
 >Close any inventory the player as open
+
 Usage: [close]
 
 ## ConsoleCommandAction
 
 >Run the command in the console. Commands have to be provided without the /
+
 Usage: [console] <command>
 
 ## MessageAction
@@ -51,9 +57,11 @@ Usage: [player] <command>
 ## SoundAction
 
 >Play a sound to a player. Sounds available [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html). Volume and pitch optional
+
 Usage: [sound] <sound> <volume> <pitch>
 
 ## TitleAction
 
 >Display a title to te player. subtitle, in, stay, out optional
+
 Usage: [title] <title> <subtitle> <in> <stay> <out>
