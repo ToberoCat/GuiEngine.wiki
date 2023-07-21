@@ -452,5 +452,107 @@ When it comes to the registration itself, you have to provide the type, which wi
 
 Please note, that only the type and the component class must be a unique pair. The builder can be used as often as you wish for different components.
 
+## Use the context to interact with the gui
 
+When you create guis that should display flexible information that doesn't have a fixed size, the PagedComponent can come in quite handy. The issue: You need a way to add items to it.
 
+This chapter is designed to bring you closer to some methods probided by the guicontext to help you overcome these issues without having to write a entire custom component.
+
+Let's first design the gui and open it:
+
+online-players.gui (Checkout PagedComponent Docs)
+```xml
+<gui title="§eOnline players" width="9" height="2">
+    <component type="item" name="§ePrevious" material="DIRT">
+        <on-click type="action">[container:previous]</on-click>
+    </component>
+    <component type="item" x="8" name="§eNext" material="DIRT">
+        <on-click type="action">[container:next]</on-click>
+    </component>
+    <component type="paged" id="container" pattern="0,1,2,3,4,5,6,7,8" y="1" width="9" height="1"/>
+</gui>
+```
+
+```java
+GuiEngineApi api = //... Get it somehow
+GuiContext context = api.open(player, "online-players");
+PagedComponent container = context.findComponentById("container", PagedComponent.class);
+if (container == null)
+  return; // Notify about this issue somehow
+
+for (Player player : Bukkit.getOnlinePlayers()) {
+  container.addComponent(new SimpleItemComponentBuilder<>()
+    .setName(target.getName())
+    .setClickFunctions(List.of(
+      (api, context) -> player.sendMessage(target.getPlayerTime())
+    ))
+    .createComponent());
+}
+context.render();
+```
+
+Okay. Lemme explain this code. With the opening of a gui you should already be familiar. Now with the context you get you can get compontens by their id. This findComponentById method, also takes teh class of the Component, casting the GuiComponent for you. You then just have to check for null, because it might happen that someone missed out at the id of the component (Warn them about it when it happens).
+
+Now we have the PagedComponent instance, we can use some methods it supplies. In this, we use the addComponent method, but you could also add a entire page. 
+The added compontent is getting created with a builder (Introduced in the custom components chatper). In this case, I also added a clikc function. This takes a list of Functions. GuiEngine already provides some, like the ActionFunction we've been using for on-click events. There are also several others, like the edit, add or remove function. 
+But I decided to to not use a premade one, but to create the functional interface myself to display the player's current time to the player when clicking on them.
+
+## Adding custom Actions
+
+Actions are probably the easiest way to add functionality to any function. That's not just because everything supports them, it's also because they're super easy to create.
+
+You just have to extend the Action class provided by tobero-core and override the run method with the fitting parameters. 
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/c6b8fac5-36f3-4f83-9b61-bba4ac81f337)
+
+Here is a list of all actions available to you when using the default guiengine setup (Just the plugin + depend). This screenshot is from version 1.1.2, so it might be outdated.
+
+```java
+package io.github.toberocat.guiengine.action;
+
+import io.github.toberocat.toberocore.action.Action;
+import org.bukkit.command.CommandSender;
+import org.jetbrains.annotations.NotNull;
+
+import java.io.File;
+
+/**
+ * Created: 21.07.2023
+ *
+ * @author Tobias Madlberger (Tobias)
+ */
+public class CreateFileAction extends Action {
+    private final MyPlugin plugin;
+
+    public CreateFileAction(MyPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    @Override
+    public @NotNull String label() {
+        return "create-file";
+    }
+
+    @Override
+    public void run(@NotNull CommandSender commandSender, @NotNull String provided) {
+        new File(plugin.getDataFolder(), provided).createNewFile();
+        commandSender.sendMessage("Created file");
+    }
+}
+
+``` 
+
+This is my example action. It allows you to create a file. The label is the text between the brackets ([]) that identifies the action.
+Now you just have to register it in your plugin's onEnable
+```
+ActionCore.register(new CreateFileAction(this));
+```
+
+And you're done. You can now use it like the other actions. A example:
+```xml
+<gui title="§eAction test" width="9" height="1">
+    <component type="item" x="4" name="§eOnClick" material="DIRT">
+        <on-click type="action">[create-file] hello-from-the-gui.txt</on-click>
+    </component>
+</gui>
+```
+You can find some more actions using more GuiEngine related stuff in [here](https://github.com/ToberoCat/GuiEngine/tree/master/src/main/java/io/github/toberocat/guiengine/action)
