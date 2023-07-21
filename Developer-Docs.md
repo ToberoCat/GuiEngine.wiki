@@ -282,7 +282,7 @@ As you can see, the return type of the builder setter varies for the different i
 
 #### Deserializing the xml component
 
-Now, to finalize this builder, you need to write the deserialize method. Just override it from the parenta dn leave the super call in (Unless you want to remove stuff).
+Now, to finalize this builder, you need to write the deserialize method. Just override it from the parent and leave the super call in (Unless you want to remove stuff).
 
 In the deserialize method, you have access to the ParserContext. This class has some handy method that allow you to read properties from the component and parse them into different things. It also takes care of functions, which allow to make guis even more flexible.
 
@@ -290,6 +290,11 @@ In the deserialize method, you have access to the ParserContext. This class has 
 
 Using the builder setter, you can parse the integer from the parser context.
 Where you call the super method shouldn't matter.
+
+### Finishing the component
+
+Now that the builder has been finished, we have to tackle on the component. Currently, it has nothing special. But this will change now.
+As some things aren't related to GuiEngine, more to minecraft plugin development, I won't bother explaining them.
 
 ```java
 import com.fasterxml.jackson.databind.SerializerProvider;
@@ -365,69 +370,10 @@ public class RandomPositionComponent extends SimpleItemComponent {
         gen.writeNumberField("ticks-between", ticksBetweenNewPosition);
     }
 }
-/**
- * Created: 21.07.2023
- *
- * @author Tobias Madlberger (Tobias)
- */
-public class RandomPositionComponent extends SimpleItemComponent {
-
-    private final int taskID;
-    private final long ticksBetweenNewPosition;
-
-    /**
-     * Constructor for SimpleItemComponent.
-     *
-     * @param offsetX                 The X offset of the GUI component.
-     * @param offsetY                 The Y offset of the GUI component.
-     * @param priority                The rendering priority of the GUI component.
-     * @param id                      The ID of the GUI component.
-     * @param clickFunctions          The list of click functions for the GUI component.
-     * @param dragFunctions           The list of drag functions for the GUI component.
-     * @param closeFunctions          The list of close functions for the GUI component.
-     * @param stack                   The ItemStack to be displayed in the GUI component.
-     * @param hidden                  true if the GUI component is hidden, false otherwise.
-     * @param ticksBetweenNewPosition Ticks that have to pass that the component randomizes its position again
-     */
-    public RandomPositionComponent(int offsetX,
-                                   int offsetY,
-                                   @NotNull RenderPriority priority,
-                                   @NotNull String id,
-                                   @NotNull List<GuiFunction> clickFunctions,
-                                   @NotNull List<GuiFunction> dragFunctions,
-                                   @NotNull List<GuiFunction> closeFunctions,
-                                   @NotNull ItemStack stack,
-                                   boolean hidden,
-                                   long ticksBetweenNewPosition) {
-        super(offsetX, offsetY, priority, id, clickFunctions, dragFunctions, closeFunctions, stack, hidden);
-        this.ticksBetweenNewPosition = ticksBetweenNewPosition;
-        Random random = new Random();
-        taskID = Bukkit.getScheduler().runTaskTimer(MyPlugin.getPlugin(MyPlugin.class), () -> {
-            if (context == null)
-                return;
-
-            this.offsetX = random.nextInt(9);
-            this.offsetY = random.nextInt(context.height());
-            context.render();
-        }, ticksBetweenNewPosition, ticksBetweenNewPosition).getTaskId();
-    }
-
-    @Override
-    public void closedComponent(@NotNull InventoryCloseEvent event) {
-        super.closedComponent(event);
-        Bukkit.getScheduler().cancelTask(taskID);
-    }
-
-    @Override
-    public void serialize(@NotNull GeneratorContext gen, @NotNull SerializerProvider serializers) throws IOException {
-        super.serialize(gen, serializers);
-        gen.writeNumberField("ticks-between", ticksBetweenNewPosition);
-    }
-}
 
 ```
 
-So, I now changed added some new things. First, I crated the loop. In there, I check if the context this component is bound to isn't set to null. This is because the context is only available after the constructor has been called. Then I set the offsetX and offsetY to a random position. These are the x and y positions of the component. The x is hard coded to always be between 0 - 8 and the y is always between the 0 and the gui's height.
+So, I now changed added some new things. First, I created the loop. In there, I check if the context this component is bound to isn't set to null. This is because the context is only available after the constructor has been called. Then I set the offsetX and offsetY to a random position. These are the x and y positions of the component. The x is hard coded to always be between 0 - 8 and the y is always between the 0 and the gui's height.
 
 Then I override the close method, but keep the super call in it, as looking at the sources showed me that the component I extend from uses it. In the close method I cancel the task, so the server doesn't spend time running it after the gui has been closed.
 
@@ -436,10 +382,75 @@ The method also keeps the super, as it takes care of all the other constructor v
 
 That's all it takes to create component - Only thousands of words are needed to explain it.
 
-#### Register the component
+### Register the component
 
 It's not over yet? Correct. You now have to register the component, else you can't use it. The registration should always be done before you create your api - If you register a component other apis might use aswell, it would be a good idea to register the components not in the onEnable of your plugin, but as soon as it gets loaded (Eg, using the PluginLoader interface provided by paper).
 
+Now that you know where to register your components, it's time to do so. I usually prefer making a new private method for registering. I then call this method in the place where I want to register the components.
+
+Now, the last modification needed in the RandomPositionComponent class - The Type.
+````java
+public class RandomPositionComponent extends SimpleItemComponent {
+    public static final @NotNull String TYPE = "random-item";
+    // ... Other stuff
+
+    @Override
+    public @NotNull String getType() {
+        return TYPE;
+    }
+```
+This type is now responsible for telling the interpreter which builder should be used on which component.
+
+Now, in the example below, I register the components both ways:
+```java
+
+/**
+ * Created: 21.07.2023
+ *
+ * @author Tobias Madlberger (Tobias)
+ */
+public class MyPlugin extends JavaPlugin {
+
+    @Override
+    public void onLoad() {
+        registerSharedComponents();
+    }
+
+    @Override
+    public void onEnable() {
+        try {
+            GuiEngineApi guiEngineApi = new GuiEngineApi(this);
+            registerLocalComponents(guiEngineApi);
+        } catch (IOException | URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void registerSharedComponents() {
+        GuiEngineApi.registerSharedFactory(
+                RandomPositionComponent.TYPE,
+                RandomPositionComponent.class,
+                RandomPositionComponentBuilder.class
+        );
+    }
+
+    private void registerLocalComponents(@NotNull GuiEngineApi api) {
+        api.registerFactory(
+                RandomPositionComponent.TYPE,
+                RandomPositionComponent.class,
+                RandomPositionComponentBuilder.class
+        );
+    }
+}
+``` 
+
+The first method, registering the shared components, adds the component to every api that gets created. This should be used when you want your components to be used in all guis GuiEngine interpretes. Note that this must happen before the apis get created, therefore the onLoad call.
+
+When you register a component directly on the api, then it's only usable for guis that get interpreted by this api. 
+
+When it comes to the registration itself, you have to provide the type, which will identify the component, the component class itself and the builder for it.
+
+Please note, that only the type and the component class must be a unique pair. The builder can be used as often as you wish for different components.
 
 
 
