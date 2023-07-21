@@ -1,4 +1,4 @@
-![DevDocIcon](https://github.com/ToberoCat/GuiEngine/assets/67831042/7d970ec0-5159-4d68-b10b-4b274d57163a)
+![DevDocIcon](https://github.com/ToberoCat/GuiEngine/assets/67831042/5678abd0-4cd5-4af4-8e28-936c1f0268ed)
 
 ## Use it in your projects
 First, you have to get the GuiEngine builds into your project. When using maven, you can use the following:
