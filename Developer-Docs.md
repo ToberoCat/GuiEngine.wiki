@@ -164,7 +164,63 @@ I'd recommend starting from the bottom of the hierarchy (This might also include
 ### Create the component
 
 After you've finally found a good base and decided that it's nessecary to create your own component, you first have to create a new class. 
+In my example, I'll be creating a new component ontop of the SimpleItemComponent. The purpose of my component is to change it's x and y position all x seconds. 
 
+So let's start with the class `RandomPositionComponent`. I then extend from the SimpleItemComponent class and create the constructor calling the super constructor. I also added new constructor argument, repsonsible for setting the ticks between the new position choosen.
+
+```java
+
+import io.github.toberocat.guiengine.components.provided.item.SimpleItemComponent;
+import io.github.toberocat.guiengine.function.GuiFunction;
+import io.github.toberocat.guiengine.render.RenderPriority;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
+
+/**
+ * Created: 21.07.2023
+ *
+ * @author Tobias Madlberger (Tobias)
+ */
+public class RandomPositionComponent extends SimpleItemComponent {
+    
+    private final long ticksBetweenNewPosition;
+    
+    /**
+     * Constructor for SimpleItemComponent.
+     *
+     * @param offsetX                 The X offset of the GUI component.
+     * @param offsetY                 The Y offset of the GUI component.
+     * @param priority                The rendering priority of the GUI component.
+     * @param id                      The ID of the GUI component.
+     * @param clickFunctions          The list of click functions for the GUI component.
+     * @param dragFunctions           The list of drag functions for the GUI component.
+     * @param closeFunctions          The list of close functions for the GUI component.
+     * @param stack                   The ItemStack to be displayed in the GUI component.
+     * @param hidden                  true if the GUI component is hidden, false otherwise.
+     * @param ticksBetweenNewPosition Ticks that have to pass that the component randomizes its position again
+     */
+    public RandomPositionComponent(int offsetX,
+                                   int offsetY,
+                                   @NotNull RenderPriority priority,
+                                   @NotNull String id,
+                                   @NotNull List<GuiFunction> clickFunctions,
+                                   @NotNull List<GuiFunction> dragFunctions,
+                                   @NotNull List<GuiFunction> closeFunctions,
+                                   @NotNull ItemStack stack,
+                                   boolean hidden,
+                                   long ticksBetweenNewPosition) {
+        super(offsetX, offsetY, priority, id, clickFunctions, dragFunctions, closeFunctions, stack, hidden);
+        this.ticksBetweenNewPosition = ticksBetweenNewPosition;
+    }
+}
+```
+This is my class right now. As you can see, the constructor is massive, containg a hole lot of parameters. That's why using a builder is a great option - It also allows for easier optional parameters.
+
+### Creating the builder
+
+Now, talking about the builder, let's create one. As you know, all components registered need to have a builder. So does the SimpleItemComponent. 
 
 
 
