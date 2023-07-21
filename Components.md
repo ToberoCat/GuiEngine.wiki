@@ -54,7 +54,7 @@ This (bad) graphic tries to explain what's going one behind the scenes. The sepa
 ## PagedComponent
 
 This component extends the embedded gui to make use of this virtualisation technique used. Set the type to paged to use it
-![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/a31e33c5-5f60-4ae5-82b7-8c6d1206727e)
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/86274900-2158-4ac5-8c44-c4f7043dc587)
 This is a example of the component being used.
 
 **Properties:**
@@ -63,6 +63,10 @@ This is a example of the component being used.
 * target-gui - This is no longer required or a option
 * showing-page - This is optional, defualts to 0.
 * pattern - This is required. The pattern defines how components get placed. When all pattern slots are used, a new page gets added, restarting the pattern. Example pattern would be: 0,1,2,3,4,5,6,7,8. The pattern is composed of slots, starting at 0 for the origin of the component
+* Component Body - You can create components body to add them to the paged component. x and y are being ignored. If you add a component called fill-empty, it will be placed on every pattern slot not occupied by a component.
 
+**Local actions:**
 
+When you give this component a id, you can access the actions for slipping the page. See this example:
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/4b2d3c8d-6e33-4208-9426-21e30a876cf4)
 
