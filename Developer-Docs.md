@@ -155,7 +155,7 @@ That's why it's important to understand how componets are inherited:
 
 ![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/3798b75c-b4c9-4cf5-a26e-db1079ed679d)
 
-This is the hierarchy of the GuiComponent. As you can see, the interface GuiComponent is the root of all components. When you implement it, it gives you the finest control over your component - But this also has a bad side. The more control you get over the component's behaviour, the more code has to be written by yourself. 
+This is the hierarchy of the GuiComponent (This might be outdated. This screenshot is from version `1.1.2`. But should still be usable). As you can see, the interface GuiComponent is the root of all components. When you implement it, it gives you the finest control over your component - But this also has a bad side. The more control you get over the component's behaviour, the more code has to be written by yourself. 
 
 That's why I would recommend before you start creating your own custom component, you search for one that comes very close to your needs. This search isn't only giving the least amount of code you'll have to write, maybe the component you found provides enough for your needs, so you don't have to write your own component at all.
 
@@ -220,9 +220,70 @@ This is my class right now. As you can see, the constructor is massive, containg
 
 ### Creating the builder
 
-Now, talking about the builder, let's create one. As you know, all components registered need to have a builder. So does the SimpleItemComponent. 
+Now, talking about the builder, let's create one. As you know, all components registered need to have a builder. So does the SimpleItemComponent.
+Now create the marvelous, the mischievous, the one and only... `RandomPositionComponentBuilder` - Yep. That's a hell of a chunky name. This class should extend the SimpleItemComponentBuilder. But wait... what's that? What do these two arrows(<>) mean? They are here to make the builder inhertiable. When you first use a method from the parent buider, it would then return a instance of itself, remove all of your added methods. To not limit this new builder to order, I added a generic, which allows you to return a instance of the new builder. So, what should you put between those arrows? 
+it depends - If your new component is only getting used in your plugin, because it has very specific requirements, then it's alright to just put the name of the new builder between those. If not and you're planning on creating these components so that others are able to use them as their foundation, you should make your class itself have a generic, which extends this builder's class. 
 
+I'll show both versions:
 
+The one not desgined for being used as a foundation
+```java
+public class RandomPositionComponentBuilder extends SimpleItemComponentBuilder<RandomPositionComponentBuilder> {
+}
+```
+The one desgined for use as foundation:
+```java
+public class RandomPositionComponentBuilder<B extends RandomPositionComponentBuilder<B>> 
+        extends SimpleItemComponentBuilder<B> {
+}
+```
 
+I'll continue using the second one, but I'll write in comments how certain things would look the other way.
+
+Now that you have your builder, you can start adding the parameters of your constructor, that haven't been required by the parent component. In my case, it's only the ticksBetweenNewPosition. I also created a builder method to set this value.
+Now that you're ready to create your component, override the method createComponent. Change it's return type to your component. If you get a error, it's because your component doesn't inherite the correct parent component and vice versa for the builder.
+
+You can now use all values of the parent builder and your own to create a new instance of the component.
+
+```java
+package io.github.toberocat.guiengine.components.provided.random;
+
+import io.github.toberocat.guiengine.components.provided.item.SimpleItemComponentBuilder;
+import io.github.toberocat.guiengine.render.RenderPriority;
+import org.jetbrains.annotations.NotNull;
+
+/**
+ * Created: 21.07.2023
+ *
+ * @author Tobias Madlberger (Tobias)
+ */
+public class RandomPositionComponentBuilder<B extends RandomPositionComponentBuilder<B>>
+        extends SimpleItemComponentBuilder<B> {
+
+    private long ticksBetweenNewPosition;
+
+    public B setTicksBetweenNewPosition(long ticksBetweenNewPosition) {
+        this.ticksBetweenNewPosition = ticksBetweenNewPosition;
+        return self(); // If not using the inheritable approach, replace B with RandomPositionComponentBuilder and self() with this
+    }
+
+    @Override // Update this return value
+    public @NotNull RandomPositionComponent createComponent() {
+        return new RandomPositionComponent(
+                x, y, RenderPriority.NORMAL, id, clickFunctions, dragFunctions, closeFunctions, 
+                getItemStack(), hidden, ticksBetweenNewPosition
+        );
+    }
+}
+
+```
+
+As you can see, the return type of the builder setter varies for the different implementation methods. When creating a instance of your component in the createComponent method, it helps looking at the code used to generate the super component, as this might give hints on how to create some arguments, like in this example, where the SimpleItemComponentBuilder has a handy method for creating the itemStack.
+
+#### Deserializing the xml component
+
+Now, to finalize this builder, you need to write the deserialize method. Just override it from the parenta dn leave the super call in (Unless you want to remove stuff).
+
+In the deserialize method, you have access to the ParserContext. This class has some handy method that allow you to read properties from the component and p
 
 
