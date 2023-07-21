@@ -12,7 +12,9 @@
 [![SpigotMain - GuiEngine](https://img.shields.io/badge/Spigot-GuiEngine-orange)](https://www.spigotmc.org/resources/guiengine-%E2%9C%A8-craft-unlimited-guis-effortlessly-%E2%9C%A8-1-16-1-20-1-api.109983/ "Spigot GuiEngine page")
 
 </div>
+
 # Welcome to GuiEngine Wiki!
+
 ## Overview
 
 GuiEngine is the ultimate GUI configuration tool for developers and server owners, designed to craft captivating GUIs effortlessly using user-friendly config files. Whether you're a seasoned developer or a server owner with limited coding knowledge, GuiEngine empowers you to customize and elevate your Minecraft experience with mesmerizing inventory layouts.
