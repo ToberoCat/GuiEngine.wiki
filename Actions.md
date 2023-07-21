@@ -12,7 +12,7 @@
 
 >Open a gui for the user
 
-Usage: [open] <api> <guiId>
+Usage: [open] (api) (guiId)
 
 ## ActionbarAction
 
