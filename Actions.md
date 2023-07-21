@@ -22,35 +22,35 @@ Usage: [add_exp] <amount>
 
 ## BroadcastAction
 
-Sends a message to everyone online on the server
+>Sends a message to everyone online on the server
 Usage: [broadcast] <message>
 
 ## CloseAction
 
-Close any inventory the player as open
+>Close any inventory the player as open
 Usage: [close]
 
 ## ConsoleCommandAction
 
-Run the command in the console. Commands have to be provided without the /
+>Run the command in the console. Commands have to be provided without the /
 Usage: [console] <command>
 
 ## MessageAction
 
-Send the user a message
+>Send the user a message
 Usage: [message] <message>
 
 ## PlayerCommandAction
 
-Run a command as player. Commands have to be provided without the /
+>Run a command as player. Commands have to be provided without the /
 Usage: [player] <command>
 
 ## SoundAction
 
-Play a sound to a player. Sounds available [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html). Volume and pitch optional
+>Play a sound to a player. Sounds available [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html). Volume and pitch optional
 Usage: [sound] <sound> <volume> <pitch>
 
 ## TitleAction
 
-Display a title to te player. subtitle, in, stay, out optional
+>Display a title to te player. subtitle, in, stay, out optional
 Usage: [title] <title> <subtitle> <in> <stay> <out>
