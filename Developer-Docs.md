@@ -135,4 +135,38 @@ Once I've designed my gui context, I can show it to a player. This can only be d
 
 Note: You could theoretically use a different render engine then the gui interpreter provides, which might work well in some cases, but as soon as the context gets requested to be redrawn, it chooses the interpreters one, which might cause issues.
 
+## Creating custom components
+
+Now, to avoid having to create your gui context by hand, it's a good idea to create your own compontens, you and others can use.
+
+### Component Structure
+
+Each component has to implement in some way the GuiComponent interface. It provides methods used for rendering, event handling and serialization. Each registered component can only get register with an appropriate builder. 
+
+A component builder is a seperate interface, which should help you in creating inhertiable builders. These builders must have a deserilaize method and a createComponent. 
+
+You can think of serialization as a process, where you convert the componet into one you would be able to load from a gui file. Deserialization on the other hand takes the gui file component and converts it in something java is able to work wit - So these two things are something very important for GuiEngine. This is why most work has gone into making them easily usable. 
+
+### Choosing a foundation
+
+Creating a custom component from scratch is a lot of code. That's why it's important to know the tricks when it comes to choosing a good foundation. A bad one makes writing the component a pain in the ass, while a good one can make it a walk in the park. 
+
+That's why it's important to understand how componets are inherited: 
+
+![grafik](https://github.com/ToberoCat/GuiEngine/assets/67831042/3798b75c-b4c9-4cf5-a26e-db1079ed679d)
+
+This is the hierarchy of the GuiComponent. As you can see, the interface GuiComponent is the root of all components. When you implement it, it gives you the finest control over your component - But this also has a bad side. The more control you get over the component's behaviour, the more code has to be written by yourself. 
+
+That's why I would recommend before you start creating your own custom component, you search for one that comes very close to your needs. This search isn't only giving the least amount of code you'll have to write, maybe the component you found provides enough for your needs, so you don't have to write your own component at all.
+
+I'd recommend starting from the bottom of the hierarchy (This might also include components from other plugins) and slowly going up, until it's abstract enough for you to work with it. The tradeoff lies in finding the right balance between abstraction and the amount of code needed for implementation.
+
+### Create the component
+
+After you've finally found a good base and decided that it's nessecary to create your own component, you first have to create a new class. 
+
+
+
+
+
 
