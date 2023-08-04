@@ -16,7 +16,7 @@
 # Getting started
 
 At first, you'll have to download the GuiEngine [(Download)](https://www.spigotmc.org/resources/guiengine-%E2%9C%A8-craft-unlimited-guis-effortlessly-%E2%9C%A8-1-16-1-20-1-api.109983/).
-Other download sites: 
+All download sites: 
 - [GuiEngine - Spigot](https://www.spigotmc.org/resources/guiengine.109983/)
 - [GuiEngine Release](https://github.com/ToberoCat/GuiEngine/releases/)
 
