@@ -16,6 +16,7 @@
 ## Use it in your projects
 
 > Make sure you please <Tag> with the correct version. You can find the latest one above in the releases badge or [here](https://github.com/ToberoCat/GuiEngine/releases/)
+
 First, you have to get the GuiEngine builds into your project. When using maven, you can use the following:
 ```xml
 <repositories>
