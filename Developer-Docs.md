@@ -15,6 +15,7 @@
 
 ## Use it in your projects
 
+> Make sure you please <Tag> with the correct version. You can find the latest one above in the releases badge or [here](https://github.com/ToberoCat/GuiEngine/releases/)
 First, you have to get the GuiEngine builds into your project. When using maven, you can use the following:
 ```xml
 <repositories>
@@ -28,7 +29,7 @@ First, you have to get the GuiEngine builds into your project. When using maven,
   <dependency>
     <groupId>com.github.ToberoCat</groupId>
     <artifactId>GuiEngine</artifactId>
-    <version>Tag</version>
+    <version><Tag></version>
     <scope>provided</scope>
   </dependency>
 </dependencies>
@@ -41,7 +42,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.ToberoCat:GuiEngine:Tag'
+  implementation 'com.github.ToberoCat:GuiEngine:<Tag>'
 }
 ```
 You can view the javadocs [here](https://ToberoCat.github.io/GuiEngine/javadoc/)
