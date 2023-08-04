@@ -15,9 +15,10 @@
 
 # Getting started
 
-At first, you'll have to download the following plugins for GuiEngine to work:
-- [GuiEngine](https://www.spigotmc.org/resources/guiengine.109983/) Base plugin
-- [ToberoCore](https://www.spigotmc.org/resources/toberocore.109982/) Dependency
+At first, you'll have to download the GuiEngine [(Download)](https://www.spigotmc.org/resources/guiengine-%E2%9C%A8-craft-unlimited-guis-effortlessly-%E2%9C%A8-1-16-1-20-1-api.109983/).
+Other download sites: 
+- [GuiEngine - Spigot](https://www.spigotmc.org/resources/guiengine.109983/)
+- [GuiEngine Release](https://github.com/ToberoCat/GuiEngine/releases/)
 
 Once the plugins are installed on your server, start it.
 Once the server started, you'll be able to navigate to `plugins/GuiEngine/guis`. This folder contains all guis you created without a plugin requiring them. I'll now refer to it as gui folder.
