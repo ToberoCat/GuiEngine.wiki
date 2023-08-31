@@ -19,6 +19,12 @@
 
 Usage: [open] api guiId
 
+## ConnectAction
+
+>Connect your player to a differnet proxy server. Works with bungeecord nd velocity
+
+Usage: [connect] server
+
 ## ActionbarAction
 
 >Show an actionbar text
