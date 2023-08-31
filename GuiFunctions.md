@@ -95,7 +95,7 @@ Inlined Properties: `unit` - Set the time unit. It defaults to SECONDS. Availabl
 Paramaters: `duration`
 
 Example Usage: 
-````xml
+```xml
 <component type="item" y="1" x="6" material="RED_TERRACOTTA" name="§cDiscard Invite">
     <on-click type="action">[player] f invitediscard %invite%</on-click>
     <on-click type="delay" unit="MINUTES">5</on-click> <!-- Waits for 5 minutes -->
@@ -103,4 +103,36 @@ Example Usage:
 </component>
 ```
 
-### 
+### Add Function
+
+> When called, this modifies the currently shown gui to add the component represented in the body.
+
+TypeId: `add`
+Parameters: `component tree`
+
+#### Example Usages:
+##### Single component
+
+```xml
+<component type="item" y="1" x="6" material="RED_TERRACOTTA" name="§cDiscard Invite">
+    <on-click type="add">
+        <component type="item" y="1" x="6" material="GREEN_TERRACOTTA" name="§cDiscard Invite">
+            <on-click type="action">[message] You clicked this component!!</on-click>
+        </component>
+    </on-click>
+</component>
+```
+
+##### Multi component
+```xml
+<component type="item" y="1" x="6" material="RED_TERRACOTTA" name="§cDiscard Invite">
+    <on-click type="add">
+        <component type="item" y="1" x="6" material="GREEN_TERRACOTTA" name="§cDiscard Invite">
+            <on-click type="action">[message] You clicked this component!!</on-click>
+        </component>
+        <component type="item" y="1" x="7" material="YELLOW_TERRACOTTA" name="§cDiscard Invite">
+            <on-click type="action">[message] You clicked the other component!!</on-click>
+        </component>
+    </on-click>
+</component>
+```
