@@ -1,4 +1,4 @@
-![Actions](https://github.com/ToberoCat/GuiEngine/assets/67831042/ef47347c-b934-449a-a4c2-05b7b41611c4)
+![Functions](https://github.com/ToberoCat/GuiEngine/assets/67831042/6d1eb1d8-0916-456e-a9c4-712e4eed9d30)
 <div align="center">
   
 [![Javadoc](https://img.shields.io/badge/JavaDoc-Online-green)](https://ToberoCat.github.io/GuiEngine/javadoc/)
