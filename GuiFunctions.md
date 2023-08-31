@@ -33,7 +33,7 @@ GuiEngine encompasses two primary types of GUI functions:
 
 Usage: `{#id.method}` - The 'id' represents the component's ID you intend to target, while 'method' is the specific property you aim to access. Properties for each component are detailed in the Component documentation.
 
-Example Usage (Non-functional): 
+Example Usage (Non-functional components created here): 
 ```xml
 <component type="paged" id="container"/>
 <component type="item" material="GRASS" name="§ePage {#container.getSelectedPage}"/> <!-- 'getSelectedPage' might be outdated; refer to the 'PageComponent' documentation -->
@@ -135,4 +135,39 @@ Parameters: `component tree`
         </component>
     </on-click>
 </component>
+```
+
+### Remove function
+
+> Removes a component by it's id
+
+TypeId: `remove`
+Inlined parameters: `target`
+
+Example Usage (Not functional page component):
+```xml
+<component type="paged" id="container"/>
+<component type="item" y="1" x="6" material="RED_TERRACOTTA" name="§cDiscard Invite">
+    <on-click type="remove" target="container"/>
+</component>
+```
+
+### Edit function
+
+> Edit a component
+
+TypeId: `edit`
+Inlined parameters:
+- `target` - The component's id you want to edit
+- `attribute` - The component's attribute you want to edit
+- `set-value` - The new value for this attribute
+
+Example Usage:
+```xml
+    <component type="item" id="green-button" x="3" y="2" material="GREEN_TERRACOTTA" name="§aGreen button">
+        <lore>§7Click me</lore>
+        <lore>§7I promise §ait's worth§7 it</lore>
+        <on-click type="edit" target="green-button" attribute="name" set-value="§eYou clicked me :)"/>
+        <on-click type="edit" target="green-button" attribute="material" set-value="YELLOW_TERRACOTTA"/>
+    </component>
 ```
