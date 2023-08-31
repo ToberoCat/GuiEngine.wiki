@@ -17,49 +17,90 @@
 
 # Functions
 
-GuiEngine suppots a vast varitiy of functions by default. GuiFunctions are a great way to make your guis interactable.
+GuiEngine supports a wide variety of functions by default, enhancing the interactivity of your GUIs.
 
-## Types
+## Function Types
 
-GuiEngine supports two different types of gui functions:
-- Compute Functions - These functions are designed to be placed into your gui file. They'll then get replaced by computed values when parsing for the gui for a player. These are basically placeholders, able specialize the returned values on the player. They typically look like this: `{@my.permission}`
-- Call Functions - Call functions on the other hand can't be placed anywhere. They're only allowed in `on-` sections. A typical call function would look like this: `<on-click type="...">...</on-click>`.
+GuiEngine encompasses two primary types of GUI functions:
+- **Compute Functions**: These functions are intended to be inserted into your GUI file. During parsing for a specific player's GUI, these placeholders are substituted with computed values. They often take the form: `{@my.permission}`.
+- **Call Functions**: Call functions, on the other hand, are restricted to usage within `on-` sections. These functions cannot be placed elsewhere. A typical call function appears like this: `<on-click type="...">...</on-click>`.
 
 ## Compute Functions
 
-### Component property function
+### Component Property Function
 
-> This function allows you to access values from your components. This can be used to for example display the currently selected page.
+> This function enables you to access values from your components. It's useful for tasks like displaying the currently selected page.
 
-Usage: `{#id.method}` - The id is the id of the compont you want to target. Method is the property you want to access. You can find the properties for each component in the Component documentation.
+Usage: `{#id.method}` - The 'id' represents the component's ID you intend to target, while 'method' is the specific property you aim to access. Properties for each component are detailed in the Component documentation.
 
-Example Usage (Not functional): 
+Example Usage (Non-functional): 
 ```xml
 <component type="paged" id="container"/>
-<component type="item" material="GRASS" name="§ePage {#container.getSelectedPage}"/> <!-- getSelectedPage might be outdated, check pagecomponent doc -->
+<component type="item" material="GRASS" name="§ePage {#container.getSelectedPage}"/> <!-- 'getSelectedPage' might be outdated; refer to the 'PageComponent' documentation -->
 ```
 
-### Permission function
+### Permission Function
 
-> This function is used to return true or false, depending on a permission check.
+> This function returns a boolean value, dependent on a permission check.
 
-Usage: `{@guinegine.reload}` Everything after the @ is already the permission you want to check for. Returns true if the user has the permission
-Negated Usage: `{!@guiengine.reload}` Checks if the user does not have the permission. Returns true if they don't.
+Usage: `{@guinegine.reload}` - The permission you wish to check for follows the '@' symbol. Returns 'true' if the user possesses the permission.
+Negated Usage: `{!@guiengine.reload}` - Determines whether the user lacks the permission. Returns 'true' if absent.
 
-Example usage:
+Example Usage:
 ```xml
-    <component type="item" y="3" x="1" name="§eReload" hidden="{!@guiengine.reload}">
-        <head-texture>eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWNkOGNiNGY5OWJhOTQxNDJhYmY1NWY2MzRiZTdiNjk1YzcwZmJhMGQyYjA3NjVjYTg4YmM4ZTJlZWE0NjYzNiJ9fX0=</head-texture>
-        <on-click type="action">[player] guiengine reload</on-click>
-    </component>
+<component type="item" y="3" x="1" name="§eReload" hidden="{!@guiengine.reload}">
+    <head-texture>eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWNkOGNiNGY5OWJhOTQxNDJhYmY1NWY2MzRiZTdiNjk1YzcwZmJhMGQyYjA3NjVjYTg4YmM4ZTJlZWE0NjYzNiJ9fX0=</head-texture>
+    <on-click type="action">[player] guiengine reload</on-click>
+</component>
 
-    <component type="item" y="3" x="1" name="§cReload" material="BARRIER" hidden="{@guiengine.reload}">
-        <lore/>
-        <lore>§7You are not permitted</lore>
-        <lore>§7to reload guiengine</lore>
-    </component>
+<component type="item" y="3" x="1" name="§cReload" material="BARRIER" hidden="{@guiengine.reload}">
+    <lore/>
+    <lore>§7You are not permitted</lore>
+    <lore>§7to reload guiengine</lore>
+</component>
 ```
 
 ## Call functions
+
+### Action Function
+
+> This function will execute a action. Many actions are available by guiengine by default, but they can also be added by external plugins using guiengine. Checkout the wiki page about actions to see the list of actions available
+
+TypeId: `action`
+Parameters: `[<action>] action-arguments`
+
+Example Usage:
+```xml
+<component type="item" y="1" x="6" material="RED_TERRACOTTA" name="§cDiscard Invite">
+    <on-click type="action">[player] f invitediscard %invite%</on-click>
+    <on-click type="action">[close]</on-click>
+</component>
+```
+
+### Delay Action
+
+> This function will make the execution of following functions pause.
+
+TypeID: `delay`
+
+Inlined Properties: `unit` - Set the time unit. It defaults to SECONDS. Available time units:
+- `DAYS`: Represents time in days.
+- `HOURS`: Represents time in hours.
+- `MINUTES`: Represents time in minutes.
+- `SECONDS`: Represents time in seconds.
+- `MILLISECONDS`: Represents time in milliseconds.
+- `MICROSECONDS`: Represents time in microseconds.
+- `NANOSECONDS`: Represents time in nanoseconds.
+
+Paramaters: `duration`
+
+Example Usage: 
+````xml
+<component type="item" y="1" x="6" material="RED_TERRACOTTA" name="§cDiscard Invite">
+    <on-click type="action">[player] f invitediscard %invite%</on-click>
+    <on-click type="delay" unit="MINUTES">5</on-click> <!-- Waits for 5 minutes -->
+    <on-click type="action">[close]</on-click>
+</component>
+```
 
 ### 
