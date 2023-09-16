@@ -171,3 +171,49 @@ Example Usage:
         <on-click type="edit" target="green-button" attribute="material" set-value="YELLOW_TERRACOTTA"/>
     </component>
 ```
+
+### Input function
+
+> This function allows you to take inputs from a user and use them in your gui. Once the input has been taken, the gui that called it will be opened again.
+
+TypeId: `input`
+Inlined parameters:
+- `input-type` - Specify the input type. Currently there is: `CHAT`
+- `variable` - Set the value you can then use as placeholder to receive the input.
+
+Input Type Specifics:
+`CHAT`: The chat input type additionally requires you to give it a message that the user will be prompted with.
+
+Body: The function takes functions in it's body. These functions will execute as soon as the input has been received. Only these functions are allowed to use the placeholder.
+
+Example:
+
+Gamemode example:
+```xml
+<gui title="§eName" width="9" height="3" implicit-update="false">
+    <component type="item" id="emerald_block"
+               material="EMERALD_BLOCK"
+               name="Gamemode switcher">
+        <on-click type="input" input-type="CHAT" variable="my_input" message="Enter gamemode">
+            <function type="action">[player] gamemode %my_input%</function>
+        </on-click>
+    </component>
+</gui>
+```
+
+Multiple inputs example:
+```xml
+<gui title="§eName" width="9" height="3" implicit-update="false">
+    <component type="item" id="emerald_block"
+               material="EMERALD_BLOCK"
+               name="Set time">
+        <on-click type="input" input-type="CHAT" variable="time_mode" message="Enter time mode (add|set)">
+            <function type="action">[message] Great choice. Now please proceed.</function>
+            <function type="input" input-type="CHAT" variable="amount" message="Enter amount of ticks. Selected mode: §6%time_mode%">
+                <function type="action">[player] time %time_mode% %amount%</function>
+                <function type="action">[message] You've changed the time!</function>
+            </function>
+        </on-click>
+    </component>
+</gui>
+```
