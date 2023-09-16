@@ -19,6 +19,11 @@
 
 Usage: [open] api guiId
 
+## RerenderAction
+
+>Rerender the current gui context
+Usage: [rerender]
+
 ## ConnectAction
 
 >Connect your player to a differnet proxy server. Works with bungeecord nd velocity
