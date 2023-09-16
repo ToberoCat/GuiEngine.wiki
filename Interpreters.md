@@ -38,6 +38,8 @@ Attributes:
 
 >Opens a anvil gui
 
+![image](https://github.com/ToberoCat/GuiEngine/assets/67831042/c030f6e6-8f9c-43ba-ba98-3151de122320)
+
 Id: anvil
 Attributes:
 - title - Required. Set the title of the anvil gui.
@@ -56,10 +58,21 @@ Attributes:
 
 >Opens a dispenser gui. It will always have a width of 3 and height of 3
 
+![image](https://github.com/ToberoCat/GuiEngine/assets/67831042/0ad2708b-c953-4491-82ee-8bf859b9f42a)
+
 Id: dispenser
 Attributes:
 - title - Required. Set the title of the gui.
 - implicit-update - Optional. This defaults to true. When set to true, each time the gui is being rendered, compute functions will be computed again. This might make sense to turn off when your gui doesn't have any compute functions that should change between gui sessions, to save processing power
+
+Example:
+```xml
+<gui interpreter="dispenser" title="§eDispenser Interpreter">
+    <component type="item" material="IRON_BLOCK" name="§eBack">
+        <on-click type="action">[container:previous]</on-click>
+    </component>
+</gui>
+```
 
 ## Enchanting Interpreter
 
@@ -74,6 +87,9 @@ Attributes:
 
 >Opens a furnace gui
 
+![image](https://github.com/ToberoCat/GuiEngine/assets/67831042/2e37f0aa-cc4c-46c6-b17b-750bc573aa05)
+
+
 Id: furnace
 Attributes:
 - title - Required. Set the title of the gui.
@@ -82,6 +98,8 @@ Attributes:
 ## Workbench Interpreter
 
 >Opens a workbench gui
+
+![image](https://github.com/ToberoCat/GuiEngine/assets/67831042/5218fc58-d0ee-4789-b43d-bc016593d9c4)
 
 Id: workbench
 Attributes:
