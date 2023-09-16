@@ -44,7 +44,7 @@ Now that cleared, let's continue and add some items. I want my player's head to 
 </gui>
 ```
 
-![image](https://github.com/ToberoCat/GuiEngine/assets/67831042/f0f0186d-167c-41ef-a9af-88e8718e338e)
+![image](https://github.com/ToberoCat/GuiEngine/assets/67831042/923cab34-16da-4989-9ebe-b471c7e925de)
 
 Okay, so that's content of the `navigation-bar.gui`. Let's go over it.
 
