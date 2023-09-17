@@ -64,3 +64,29 @@ And because we're already taking about compute functions, let's also talk about 
 So, the implicit update is responsible for updating all compute functions when the gui gets rerendered. This process doesn't take much time itself for a single component, but the issue is, just the navigation bar already uses 4 compute functions. All these for functions will have to be reparsed and rerendered everytime the gui schedules a new render. This is useless in this case, because the values from papi won't change anyways (except the ping), therefore I've set it to false. But be aware. When you notice your guis slow down the server, implicit update is enabled by default.
 
 ### Making the main menu
+
+Let's start by defining the main.gui:
+```xml
+<gui title="Hub" width="9" height="6" implicit-update="false">
+</gui>
+```
+As you can see, I'm going to disable the implicit-update again.
+
+Now the next thing I would like to do is somehow add the previously designed navigation bar.
+
+#### Embedding a gui
+
+For this exact usecase, there is a component type, called the embedded gui. As the name suggests, it integrates a gui into another one - Exactly what we need.
+
+```xml
+<gui title="Hub" width="9" height="6" implicit-update="false">
+    <component type="embedded" target-gui="hub/navigation-bar" width="9" height="1"/>
+</gui>
+```
+
+![image](https://github.com/ToberoCat/GuiEngine/assets/67831042/d8bf0ae4-664a-4ae4-a7a9-2c70c64a7ae7)
+
+Okay, so how does it work? As you can see, the [embedded component](https://github.com/ToberoCat/GuiEngine/wiki/Components#embedded) requires you to set a target-gui. This is basically the name and location you gave it. Please note, this only works for guis within your api scope. In my case, the gui I wanted is called navigation-bar and it's located in the hub folder - Therefore the target-gui must be `hub/navigation-bar` (It may help to take a look at the guiengine open command arguments, as they're the same as this one).
+
+Now, the component also needs to know the width an height the virtualized gui should have. This can be any size - Smaller or bigger than the target gui. In my case, I just set it to be the same, I want to show everything, not just a small portion of it.
+ 
