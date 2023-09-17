@@ -217,3 +217,39 @@ Multiple inputs example:
     </component>
 </gui>
 ```
+
+### Random function
+
+> Chooses a random function from it's body that will get executed
+
+TypeId: `random`
+Inlined Attributes:
+- `seed` Optional. It can be provided, when you want to create randomness in a controlled way. It acts like a special code that ensures the randomness always starts from the same point if you use the same seed, allowing you to reproduce the same random results if needed.
+
+Body: It takes a list of functions. You can also group functions, therefore allowing you to run multiple functions instead of only one.
+
+Examples:
+
+Random spawn
+```xml
+        <on-click type="random">
+            <group>
+                <function type="action">[player] teleport 0 0 0</function>
+                <function type="action">[message] You got teleported to the best spawn</function>
+            </group>
+            <function type="action">[player] teleport 10 10 10</function>
+            <function type="action">[player] teleport -2000 -2000 -2000</function>
+        </on-click>
+```
+
+Random spawn with seed. In this case, the seed will be the uuid of the player viewing:
+```xml
+        <on-click type="random" seed="%viewer%">
+            <group>
+                <function type="action">[player] teleport 0 0 0</function>
+                <function type="action">[message] You got teleported to the best spawn</function>
+            </group>
+            <function type="action">[player] teleport 10 10 10</function>
+            <function type="action">[player] teleport -2000 -2000 -2000</function>
+        </on-click>
+```
