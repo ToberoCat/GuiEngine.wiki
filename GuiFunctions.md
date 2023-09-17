@@ -223,6 +223,7 @@ Multiple inputs example:
 > Chooses a random function from it's body that will get executed
 
 TypeId: `random`
+
 Inlined Attributes:
 - `seed` Optional. It can be provided, when you want to create randomness in a controlled way. It acts like a special code that ensures the randomness always starts from the same point if you use the same seed, allowing you to reproduce the same random results if needed.
 
