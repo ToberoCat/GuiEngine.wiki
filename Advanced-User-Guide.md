@@ -89,4 +89,44 @@ For this exact usecase, there is a component type, called the embedded gui. As t
 Okay, so how does it work? As you can see, the [embedded component](https://github.com/ToberoCat/GuiEngine/wiki/Components#embedded) requires you to set a target-gui. This is basically the name and location you gave it. Please note, this only works for guis within your api scope. In my case, the gui I wanted is called navigation-bar and it's located in the hub folder - Therefore the target-gui must be `hub/navigation-bar` (It may help to take a look at the guiengine open command arguments, as they're the same as this one).
 
 Now, the component also needs to know the width an height the virtualized gui should have. This can be any size - Smaller or bigger than the target gui. In my case, I just set it to be the same, I want to show everything, not just a small portion of it.
- 
+
+#### Making the minigame category selector
+
+Okay, so let's move on and work on the minigame selector.
+
+```xml
+<gui title="Hub" width="9" height="6" implicit-update="false">
+    <component type="embedded" target-gui="hub/navigation-bar" width="9" height="1"/>
+
+    <component type="paged" x="1" y="1" width="7" height="4"></component>
+
+    <!-- Frame around paged -->
+    <component type="item" x="0" y="1" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="0" y="2" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="0" y="3" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="0" y="4" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="0" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+
+    <component type="item" x="8" y="1" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="8" y="2" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="8" y="3" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="8" y="4" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="8" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+
+    <component type="item" x="1" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="2" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="3" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="4" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="5" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="6" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="7" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+</gui>
+```
+
+![image](https://github.com/ToberoCat/GuiEngine/assets/67831042/169f7d80-44c3-40a7-a2e2-f6e66c6be402)
+
+
+Okay, this might seem overwhelming at first, but most of the components are just making the frame around the paged component. But what is the paged component?
+
+The paged component is currently not doing much. It's just sitting here with no content to show. But effectively, it's like the embedded component. It needs a width and a height. Then, you can create pages, each page representing it's own gui. The pages then can be changes, but let's start with creating them first.
+
