@@ -118,7 +118,7 @@ Explanation:
 </gui>
 ```
 
-![image](https://github.com/ToberoCat/GuiEngine/assets/67831042/169f7d80-44c3-40
+![image](https://github.com/ToberoCat/GuiEngine/assets/67831042/169f7d80-44c3-40)
 
 a7-a2e2-f6e66c6be402)
 
