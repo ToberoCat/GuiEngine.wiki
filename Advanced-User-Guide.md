@@ -130,3 +130,118 @@ Okay, this might seem overwhelming at first, but most of the components are just
 
 The paged component is currently not doing much. It's just sitting here with no content to show. But effectively, it's like the embedded component. It needs a width and a height. Then, you can create pages, each page representing it's own gui. The pages then can be changes, but let's start with creating them first.
 
+```xml
+<gui title="Hub" width="9" height="6" implicit-update="false">
+    <component type="embedded" target-gui="hub/navigation-bar" width="9" height="1"/>
+
+    <component type="paged" x="1" y="1" width="7" height="4">
+        <page position="0">
+            <component type="item" x="1" y="1" name="§eBedwars 1vs1" material="RED_BED"/>
+            <component type="item" x="3" y="1" name="§eBedwars 2vs2" material="WHITE_BED"/>
+            <component type="item" x="5" y="1" name="§eBedwars 4vs4" material="BLUE_BED"/>
+
+            <component type="item" x="3" y="3" name="§eRandom" material="ENDER_PEARL"/>
+        </page>
+        <page position="1">
+            <component type="item" x="1" y="1" name="§eSkywars 1vs1" material="RED_WOOL"/>
+            <component type="item" x="3" y="1" name="§eSkywars 2vs2" material="WHITE_WOOL"/>
+            <component type="item" x="5" y="1" name="§eSkywars 4vs4" material="BLUE_WOOL"/>
+
+            <component type="item" x="3" y="3" name="§eRandom" material="ENDER_PEARL"/>
+        </page>
+        <page position="2">
+            <component type="item" x="1" y="1" name="§eBuilder Battle 1vs1" material="RED_CONCRETE"/>
+            <component type="item" x="3" y="1" name="§eBuilder Battle 2vs2" material="WHITE_CONCRETE"/>
+            <component type="item" x="5" y="1" name="§eBuilder Battle 4vs4" material="BLUE_CONCRETE"/>
+
+            <component type="item" x="3" y="3" name="§eRandom" material="ENDER_PEARL"/>
+        </page>
+    </component>
+
+    <!-- Frame around paged -->
+    <component type="item" x="0" y="1" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="0" y="2" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="0" y="3" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="0" y="4" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="0" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+
+    <component type="item" x="8" y="1" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="8" y="2" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="8" y="3" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="8" y="4" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="8" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+
+    <component type="item" x="1" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="2" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="3" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="4" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="5" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="6" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="7" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+</gui>
+```
+
+![image](https://github.com/ToberoCat/GuiEngine/assets/67831042/9c0fbf72-83e0-4dcd-9a8d-0970429a6e80)
+
+Okay, as you can see, I've now created three pages. When you now open the gui, you'll only see a single page, no way to change it. For this, there are two actions: :next and :previous. For them to exist, you must give the component a id.
+
+```xml
+<gui title="Hub" width="9" height="6" implicit-update="false">
+    <component type="embedded" target-gui="hub/navigation-bar" width="9" height="1"/>
+    <component type="item" x="0" y="0" name="§cBack" material="ARROW" priority="LOW">
+        <on-click type="action">[container:previous]</on-click>
+    </component>
+    <component type="item" x="8" y="0" name="§eNext" material="ARROW" priority="LOW">
+        <on-click type="action">[container:next]</on-click>
+    </component>
+    <component type="paged" id="container" x="1" y="1" width="7" height="4">
+        <page position="0">
+            <component type="item" x="1" y="1" name="§eBedwars 1vs1" material="RED_BED"/>
+            <component type="item" x="3" y="1" name="§eBedwars 2vs2" material="WHITE_BED"/>
+            <component type="item" x="5" y="1" name="§eBedwars 4vs4" material="BLUE_BED"/>
+
+            <component type="item" x="3" y="3" name="§eRandom" material="ENDER_PEARL"/>
+        </page>
+        <page position="1">
+            <component type="item" x="1" y="1" name="§eSkywars 1vs1" material="RED_WOOL"/>
+            <component type="item" x="3" y="1" name="§eSkywars 2vs2" material="WHITE_WOOL"/>
+            <component type="item" x="5" y="1" name="§eSkywars 4vs4" material="BLUE_WOOL"/>
+
+            <component type="item" x="3" y="3" name="§eRandom" material="ENDER_PEARL"/>
+        </page>
+        <page position="2">
+            <component type="item" x="1" y="1" name="§eBuilder Battle 1vs1" material="RED_CONCRETE"/>
+            <component type="item" x="3" y="1" name="§eBuilder Battle 2vs2" material="WHITE_CONCRETE"/>
+            <component type="item" x="5" y="1" name="§eBuilder Battle 4vs4" material="BLUE_CONCRETE"/>
+
+            <component type="item" x="3" y="3" name="§eRandom" material="ENDER_PEARL"/>
+        </page>
+    </component>
+
+    <!-- Frame around paged -->
+    <component type="item" x="0" y="1" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="0" y="2" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="0" y="3" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="0" y="4" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="0" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+
+    <component type="item" x="8" y="1" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="8" y="2" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="8" y="3" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="8" y="4" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="8" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+
+    <component type="item" x="1" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="2" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="3" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="4" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="5" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="6" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+    <component type="item" x="7" y="5" material="BLACK_STAINED_GLASS_PANE"/>
+</gui>
+```
+
+![image](https://github.com/ToberoCat/GuiEngine/assets/67831042/8fbd16fe-8f61-4be9-9db6-df9b4a6e54ad)
+
+As you can see, I've added a id to the paged component and two items. Both trigger an action, previous or next. Additionally, I've set the priority to low, as it will make sure to render above the embedded component and events will get triggered accordingly.
+
