@@ -36,6 +36,7 @@ Use this component by setting the type property to `item`
 * material - This is a required property. You must always set it when using this component, as long as the head-texture isn't set or the head-owner, which automatically sets it to `PLAYER_HEAD`. Visit the beginner guide to see the trick to get the material from an item.
 * lore - This is a multivalue property. You must set it in the component body. Supports color codes. Defaults to an empty lore. The items will be handled sequenially 
 * head-texture - Set this property to make this item a player head with a custom texture. You can find the textures on [minecraft-heads](https://minecraft-heads.com/custom-heads). Once you found a head you like, copy the value at the bottom into this property. Defaults to an empty texture
+* flag - Allows setting certain flags. Defaults to all flags, hiding values. Can be set like this: No flags: `<flag/>`; `<flag>HIDE_ATTRIBUTES</flag>`
 * head-owner - Set this property to make tis item a player head with the texture of the specified owner. When head-tetxure is set, this property will be ignored.
 
 ## ToggleitemComponent
